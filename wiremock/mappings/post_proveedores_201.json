@@ -1,16 +1,21 @@
 {
-  "request":
-  { "method": "POST",
+  "request": {
+    "method": "POST",
     "url": "/api/v1/proveedores"
-  }, "response": {
-  "status": 201,
-  "headers":
-  { "Content-Type": "application/json" },
-  "jsonBody":
-  { "id": 2,
-    "cif": "A87654321",
-    "nombreEmpresa": "Deportes Iberica SA",
-    "telefono": 600333444,
-    "activo": true,
-    "evaluacionCalidad": 4.5
-  } } }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 1,
+      "cif": "A87654321",
+      "nombreEmpresa": "Deportes Iberica SA",
+      "telefono": 600333444,
+      "evaluacionCalidad": 4.5,
+      "activo": true,
+      "fechaInicioContrato": "2025-01-15"
+    }
+  }
+}

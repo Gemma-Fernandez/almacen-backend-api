@@ -1,16 +1,23 @@
-{ "request":
-{ "method": "PATCH",
-  "url": "/api/v1/pedidos-proveedor/1" },
-  "response":
-  { "status": 200,
-    "headers":
-    { "Content-Type": "application/json" },
-    "jsonBody":
-    { "id": 1,
+{
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/pedidos-proveedor/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 1,
       "numeroAlbaran": "ALB-2026-001",
-      "fechaEntregaPrevista": "2026-11-20",
-      "costeTotal": 1250.50,
+      "cantidadUnidades": 100,
+      "costeTotal": 1250.5,
       "recibido": true,
-      "proveedorId": 1
+      "fechaEntregaPrevista": "2026-11-20",
+      "observaciones": "Entregar por la puerta trasera",
+      "proveedorId": 1,
+      "empleadoId": 1
     }
-  } }
+  }
+}

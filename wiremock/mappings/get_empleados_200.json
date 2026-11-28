@@ -1,17 +1,23 @@
 {
-  "request":
-  { "method": "GET",
-    "urlPath": "/api/v1/empleados" },
-  "response":
-  { "status": 200,
-    "headers":
-    { "Content-Type": "application/json" },
-    "jsonBody":
-    [
-      { "id": 1,
-      "dni": "12345678Z",
-      "nombreCompleto": "Laura Gomez",
-      "fechaContratacion": "2024-03-15",
-      "salarioBase": 1850.00,
-      "turnoNoche": false }
-    ] } }
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/empleados"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "id": 1,
+        "dni": "12345678Z",
+        "nombreCompleto": "Laura Gomez",
+        "turnoNoche": false,
+        "salarioBase": 1850.0,
+        "fechaContratacion": "2024-03-15",
+        "horasSemanales": 40
+      }
+    ]
+  }
+}

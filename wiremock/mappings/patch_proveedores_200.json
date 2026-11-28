@@ -1,17 +1,21 @@
 {
-  "request":
-  { "method": "PATCH",
-    "url": "/api/v1/proveedores/1" },
-  "response":
-  { "status": 200,
-    "headers":
-    { "Content-Type": "application/json" },
-    "jsonBody":
-    { "id": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/proveedores/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 1,
       "cif": "B12345678",
       "nombreEmpresa": "Maniak Fitness SL",
       "telefono": 600111222,
+      "evaluacionCalidad": 4.9,
       "activo": false,
-      "evaluacionCalidad": 4.9
+      "fechaInicioContrato": "2025-01-15"
     }
-  } }
+  }
+}

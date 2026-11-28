@@ -10,21 +10,23 @@
     },
     "jsonBody": [
       {
-        "id": 101,
+        "id": 1,
         "codigoSKU": "PROD-12345",
         "nombre": "Zapatillas Running Trail",
         "precio": 89.99,
         "stock": 150,
+        "perecedero": false,
         "fechaAlta": "2026-11-11",
         "ubicacionId": 1,
         "proveedorId": 2
       },
       {
-        "id": 102,
+        "id": 2,
         "codigoSKU": "PROD-67890",
         "nombre": "Mochila Hidratación 10L",
-        "precio": 45.50,
+        "precio": 45.5,
         "stock": 80,
+        "perecedero": false,
         "fechaAlta": "2026-11-10",
         "ubicacionId": 2,
         "proveedorId": 1

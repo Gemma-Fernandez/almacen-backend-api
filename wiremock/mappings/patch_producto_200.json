@@ -1,6 +1,6 @@
 {
   "request": {
-    "method": "PUT",
+    "method": "PATCH",
     "url": "/api/v1/productos/1"
   },
   "response": {
@@ -11,9 +11,10 @@
     "jsonBody": {
       "id": 1,
       "codigoSKU": "PROD-12345",
-      "nombre": "Mancuerna Maniak 20kg",
-      "precio": 24.99,
-      "stock": 180,
+      "nombre": "Mancuerna Maniak 15kg",
+      "precio": 22.5,
+      "stock": 150,
+      "perecedero": false,
       "fechaAlta": "2026-11-11",
       "ubicacionId": 3,
       "proveedorId": 1

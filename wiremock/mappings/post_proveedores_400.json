@@ -1,20 +1,24 @@
 {
-  "request":
-  { "method": "POST",
+  "request": {
+    "method": "POST",
     "url": "/api/v1/proveedores",
-    "bodyPatterns":
-    [
-      { "matchesJsonPath": "$[?(@.cif == '')]" }
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.cif == '')]"
+      }
     ]
   },
-  "response":
-{ "status": 400,
-  "headers":
-  { "Content-Type": "application/json" },
-  "jsonBody":
-  { "timestamp": "2026-11-17",
+  "response": {
     "status": 400,
-    "error": "Bad Request",
-    "mensaje": "El CIF del proveedor es obligatorio."
-  }
-} }
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "timestamp": "2026-11-17",
+      "status": 400,
+      "error": "Bad Request",
+      "mensaje": "El CIF del proveedor es obligatorio."
+    }
+  },
+  "priority": 1
+}
