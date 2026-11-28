@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "PATCH",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.codigoSKU",
+          "doesNotMatch": "^PROD-[0-9]{5}$"
+        }
+      }
+    ],
+    "url": "/api/v1/productos/1"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "timestamp": "2026-11-11",
+      "status": 400,
+      "error": "Bad Request",
+      "mensaje": "El campo 'codigoSKU' no cumple con el formato requerido ^PROD-[0-9]{5}$."
+    }
+  },
+  "priority": 1
+}

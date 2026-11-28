@@ -1,7 +1,9 @@
 {
-  "request":
-  { "method": "DELETE",
-    "url": "/api/v1/empleados/1" },
-  "response":
-  { "status": 204 }
+  "request": {
+    "method": "DELETE",
+    "url": "/api/v1/empleados/1"
+  },
+  "response": {
+    "status": 204
+  }
 }

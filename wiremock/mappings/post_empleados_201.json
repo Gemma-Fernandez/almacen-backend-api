@@ -1,18 +1,21 @@
 {
-  "request":
-  { "method": "POST",
-    "url": "/api/v1/empleados" },
-  "response":
-  { "status": 201,
-    "headers":
-    { "Content-Type": "application/json" },
-    "jsonBody":
-    {
-      "id": 2,
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/empleados"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 1,
       "dni": "87654321X",
       "nombreCompleto": "Carlos Ruiz",
+      "turnoNoche": true,
+      "salarioBase": 1750.0,
       "fechaContratacion": "2026-11-11",
-      "salario": 1750.00,
-      "turnoNoche": true
+      "horasSemanales": 40
     }
-  } }
+  }
+}

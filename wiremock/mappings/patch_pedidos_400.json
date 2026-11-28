@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/pedidos-proveedor/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.costeTotal < 0)]"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "timestamp": "2026-11-17",
+      "status": 400,
+      "error": "Bad Request",
+      "mensaje": "El coste total del pedido no puede ser negativo."
+    }
+  },
+  "priority": 1
+}

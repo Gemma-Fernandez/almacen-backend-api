@@ -1,0 +1,24 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/productos",
+    "queryParameters": {
+      "stockMin": {
+        "matches": "(?![0-9]+$).+"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "timestamp": "2026-11-17",
+      "status": 400,
+      "error": "Bad Request",
+      "mensaje": "El parámetro 'stockMin' tiene un valor con formato inválido."
+    }
+  }
+}

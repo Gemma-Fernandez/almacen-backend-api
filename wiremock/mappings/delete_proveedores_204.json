@@ -1,9 +1,9 @@
 {
-  "request":
-  {
+  "request": {
     "method": "DELETE",
     "url": "/api/v1/proveedores/1"
   },
-  "response":
-  { "status": 204 }
+  "response": {
+    "status": 204
+  }
 }

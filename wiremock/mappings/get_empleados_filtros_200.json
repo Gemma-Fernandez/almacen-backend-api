@@ -1,0 +1,35 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/empleados",
+    "queryParameters": {
+      "dni": {
+        "equalTo": "12345678Z"
+      },
+      "turnoNoche": {
+        "equalTo": "false"
+      },
+      "salarioMin": {
+        "equalTo": "1500"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "id": 1,
+        "dni": "12345678Z",
+        "nombreCompleto": "Laura Gomez",
+        "turnoNoche": false,
+        "salarioBase": 1850.0,
+        "fechaContratacion": "2024-03-15",
+        "horasSemanales": 40
+      }
+    ]
+  }
+}

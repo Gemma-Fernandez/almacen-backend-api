@@ -1,17 +1,21 @@
 {
-  "request":
-  { "method": "POST",
+  "request": {
+    "method": "POST",
     "url": "/api/v1/ubicaciones"
   },
-  "response":
-  { "status": 201,
-    "headers":
-    { "Content-Type": "application/json" },
-    "jsonBody":
-    { "id": 2,
-      "codigoUbicacion": "PAS-B-EST-04",
-      "pasillo": "B",
-      "capacidadMax": 300,
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 1,
+      "codigoUbicacion": "PAS-07-D",
+      "pasillo": 1,
+      "altura": 2.5,
+      "capacidadMaxima": 250,
       "ocupada": true,
       "fechaUltimaRevision": "2026-11-11"
-    } } }
+    }
+  }
+}
