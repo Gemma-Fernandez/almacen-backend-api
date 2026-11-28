@@ -26,7 +26,9 @@ public class PedidoProveedor {
     @Column(nullable = false)
     private Integer cantidadUnidades;
 
+    @DecimalMin(value = "0.0", message = "El coste total no puede ser negativo")
     private Float costeTotal;
+
     @Size(max = 255, message = "Las observaciones no pueden superar 255 caracteres")
     private String observaciones;
 

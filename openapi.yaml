@@ -924,6 +924,7 @@ components:
         costeTotal:
           type: number
           format: float
+          minimum: 0
           example: 12500.50
         recibido:
           type: boolean
@@ -958,6 +959,7 @@ components:
         costeTotal:
           type: number
           format: float
+          minimum: 0
           example: 12500.50
         recibido:
           type: boolean
