@@ -64,6 +64,8 @@ public class UbicacionController {
         if (campos.containsKey("fechaUltimaRevision")) {
             existente.setFechaUltimaRevision(campos.get("fechaUltimaRevision") != null ? LocalDate.parse(campos.get("fechaUltimaRevision").toString()) : null);
         }
+        if (campos.containsKey("capacidadMaxima")) existente.setCapacidadMaxima(campos.get("capacidadMaxima") != null ? ((Number) campos.get("capacidadMaxima")).intValue() : null);
+
 
         var errores = validator.validate(existente);
         if (!errores.isEmpty()) {
@@ -79,5 +81,9 @@ public class UbicacionController {
         }
         ubicacionRepository.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/simular-error")
+    public ResponseEntity<Void> simularError() {
+        throw new RuntimeException("Error interno del servidor simulado para pruebas");
     }
 }

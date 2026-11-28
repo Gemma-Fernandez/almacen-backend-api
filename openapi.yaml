@@ -707,6 +707,9 @@ components:
           type: integer
           minimum: 0
           example: 150
+        perecedero:
+          type: boolean
+          example: false
         fechaAlta:
           type: string
           format: date
@@ -738,6 +741,9 @@ components:
           type: integer
           minimum: 0
           example: 140
+        perecedero:
+          type: boolean
+          example: false
         fechaAlta:
           type: string
           format: date
@@ -782,6 +788,10 @@ components:
         ocupada:
           type: boolean
           example: true
+        capacidadMaxima:
+          type: integer
+          minimum: 1
+          example: 200
         fechaUltimaRevision:
           type: string
           format: date
@@ -807,6 +817,10 @@ components:
         ocupada:
           type: boolean
           example: false
+        capacidadMaxima:
+          type: integer
+          minimum: 1
+          example: 200
         fechaUltimaRevision:
           type: string
           format: date
@@ -845,6 +859,10 @@ components:
           minimum: 0.0
           maximum: 5.0
           example: 4.8
+        fechaInicioContrato:
+          type: string
+          format: date
+          example: "2025-01-15"
         activo:
           type: boolean
           example: true
@@ -869,6 +887,10 @@ components:
           minimum: 0.0
           maximum: 5.0
           example: 4.9
+        fechaInicioContrato:
+          type: string
+          format: date
+          example: "2025-01-15"
         activo:
           type: boolean
           example: false
@@ -906,6 +928,10 @@ components:
         recibido:
           type: boolean
           example: false
+        observaciones:
+          type: string
+          maxLength: 255
+          example: "Entregar por la puerta trasera"
         fechaEntregaPrevista:
           type: string
           format: date
@@ -936,6 +962,10 @@ components:
         recibido:
           type: boolean
           example: true
+        observaciones:
+          type: string
+          maxLength: 255
+          example: "Entregar por la puerta trasera"
         fechaEntregaPrevista:
           type: string
           format: date
@@ -979,6 +1009,11 @@ components:
           format: float
           minimum: 1080.00
           example: 1450.00
+        horasSemanales:
+          type: integer
+          minimum: 1
+          maximum: 40
+          example: 40
         fechaContratacion:
           type: string
           format: date
@@ -1003,6 +1038,11 @@ components:
           format: float
           minimum: 1080.00
           example: 1600.00
+        horasSemanales:
+          type: integer
+          minimum: 1
+          maximum: 40
+          example: 40
         fechaContratacion:
           type: string
           format: date
@@ -1024,8 +1064,8 @@ components:
       properties:
         timestamp:
           type: string
-          format: date
-          example: "2026-11-11"
+          format: date-time
+          example: "2026-11-11T10:15:30"
         status:
           type: integer
           example: 400

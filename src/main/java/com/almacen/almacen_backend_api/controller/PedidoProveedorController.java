@@ -74,6 +74,7 @@ public class PedidoProveedorController {
             if (eId == null) existente.setEmpleado(null);
             else existente.setEmpleadoId(eId);
         }
+        if (campos.containsKey("observaciones")) existente.setObservaciones((String) campos.get("observaciones"));
 
         var errores = validator.validate(existente);
         if (!errores.isEmpty()) {
@@ -89,5 +90,9 @@ public class PedidoProveedorController {
         }
         pedidoProveedorRepository.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/simular-error")
+    public ResponseEntity<Void> simularError() {
+        throw new RuntimeException("Error interno del servidor simulado para pruebas");
     }
 }

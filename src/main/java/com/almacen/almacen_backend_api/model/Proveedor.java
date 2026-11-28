@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Data
 @Entity
 @Table(name = "proveedores")
@@ -29,4 +31,5 @@ public class Proveedor {
     private Float evaluacionCalidad;
 
     private Boolean activo;
+    private LocalDate fechaInicioContrato;
 }

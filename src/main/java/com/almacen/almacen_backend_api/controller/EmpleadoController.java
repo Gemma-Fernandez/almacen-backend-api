@@ -64,6 +64,8 @@ public class EmpleadoController {
         if (campos.containsKey("fechaContratacion")) {
             existente.setFechaContratacion(campos.get("fechaContratacion") != null ? LocalDate.parse(campos.get("fechaContratacion").toString()) : null);
         }
+        if (campos.containsKey("horasSemanales")) existente.setHorasSemanales(campos.get("horasSemanales") != null ? ((Number) campos.get("horasSemanales")).intValue() : null);
+
 
         var errores = validator.validate(existente);
         if (!errores.isEmpty()) {
@@ -79,5 +81,9 @@ public class EmpleadoController {
         }
         empleadoRepository.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/simular-error")
+    public ResponseEntity<Void> simularError() {
+        throw new RuntimeException("Error interno del servidor simulado para pruebas");
     }
 }
