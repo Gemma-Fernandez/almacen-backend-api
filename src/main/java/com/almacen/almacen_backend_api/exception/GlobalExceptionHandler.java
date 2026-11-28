@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import jakarta.validation.ConstraintViolationException;
+
+import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
 import java.time.LocalDateTime;
@@ -73,7 +75,7 @@ public class GlobalExceptionHandler {
 
     private ResponseEntity<Object> construirRespuesta(HttpStatus status, String mensaje) {
         Map<String, Object> body = new HashMap<>();
-        body.put("timestamp", LocalDateTime.now().toString());
+        body.put("timestamp", LocalDate.now().toString());
         body.put("status", status.value());
         body.put("error", status.getReasonPhrase());
         body.put("mensaje", mensaje);

@@ -10,7 +10,7 @@
   { "id": 2,
     "cif": "A87654321",
     "nombreEmpresa": "Deportes Iberica SA",
-    "telefono": "600333444",
+    "telefono": 600333444,
     "activo": true,
-    "valoracion": 4.5
+    "evaluacionCalidad": 4.5
   } } }

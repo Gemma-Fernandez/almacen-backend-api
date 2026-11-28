@@ -12,7 +12,7 @@
       "dni": "87654321X",
       "nombreCompleto": "Carlos Ruiz",
       "fechaContratacion": "2026-11-11",
-      "salario": 1750.00,
+      "salarioBase": 1750.00,
       "turnoNoche": true
     }
   } }

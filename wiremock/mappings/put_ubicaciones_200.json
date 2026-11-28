@@ -8,8 +8,8 @@
     "jsonBody":
     { "id": 1,
       "codigoUbicacion": "PAS-A-EST-01",
-      "pasillo": "A",
-      "capacidadMax": 600,
+      "pasillo": 1,
+      "capacidadMaxima": 600,
       "ocupada": true,
       "fechaUltimaRevision": "2026-11-11"
     } } }

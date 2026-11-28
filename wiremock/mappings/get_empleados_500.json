@@ -1,7 +1,7 @@
 {
   "request":
   { "method": "GET",
-    "url": "/api/v1/empleados/error-simulado" },
+    "url": "/api/v1/empleados/simular-error" },
   "response":
   { "status": 500,
     "headers":

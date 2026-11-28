@@ -10,8 +10,8 @@
     { "id": 1,
       "cif": "B12345678",
       "nombreEmpresa": "Maniak Fitness SL",
-      "telefono": "600111222",
+      "telefono": 600111222,
       "activo": false,
-      "valoracion": 4.9
+      "evaluacionCalidad": 4.9
     }
   } }

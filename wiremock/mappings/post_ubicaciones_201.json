@@ -10,8 +10,8 @@
     "jsonBody":
     { "id": 2,
       "codigoUbicacion": "PAS-B-EST-04",
-      "pasillo": "B",
-      "capacidadMax": 300,
+      "pasillo": 1,
+      "capacidadMaximaima": 300,
       "ocupada": true,
       "fechaUltimaRevision": "2026-11-11"
     } } }

@@ -1,6 +1,6 @@
 { "request":
 { "method": "PUT",
-  "url": "/api/v1/pedidos/1"
+  "url": "/api/v1/pedidos-proveedor/1"
 }, "response":
 { "status": 200,
   "headers":

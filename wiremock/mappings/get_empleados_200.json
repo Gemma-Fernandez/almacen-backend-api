@@ -12,6 +12,6 @@
       "dni": "12345678Z",
       "nombreCompleto": "Laura Gomez",
       "fechaContratacion": "2024-03-15",
-      "salario": 1850.00,
+      "salarioBase": 1850.00,
       "turnoNoche": false }
     ] } }

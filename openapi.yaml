@@ -1064,8 +1064,8 @@ components:
       properties:
         timestamp:
           type: string
-          format: date-time
-          example: "2026-11-11T10:15:30"
+          format: date
+          example: "2026-11-11"
         status:
           type: integer
           example: 400

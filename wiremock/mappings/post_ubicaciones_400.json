@@ -4,7 +4,7 @@
     "url": "/api/v1/ubicaciones",
     "bodyPatterns":
     [
-      { "matchesJsonPath": "$[?(@.capacidadMax < 0)]" }
+      { "matchesJsonPath": "$[?(@.capacidadMaxima < 0)]" }
     ]
   },
   "response":

@@ -1,7 +1,7 @@
 {
   "request":
   { "method": "POST",
-    "url": "/api/v1/pedidos",
+    "url": "/api/v1/pedidos-proveedor",
     "bodyPatterns":
     [ { "matchesJsonPath": "$[?(@.costeTotal < 0)]" } ]
   },
