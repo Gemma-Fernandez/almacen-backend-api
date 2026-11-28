@@ -74,6 +74,7 @@ public class ProductoController {
             if (pId == null) existente.setProveedor(null);
             else existente.setProveedorId(pId);
         }
+        if (campos.containsKey("perecedero")) existente.setPerecedero((Boolean) campos.get("perecedero"));
 
         var errores = validator.validate(existente);
         if (!errores.isEmpty()) {
@@ -89,5 +90,9 @@ public class ProductoController {
         }
         productoRepository.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/simular-error")
+    public ResponseEntity<Void> simularError() {
+        throw new RuntimeException("Error interno del servidor simulado para pruebas");
     }
 }

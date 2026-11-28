@@ -24,6 +24,8 @@ public class Ubicacion {
     private Integer pasillo;
 
     private Float altura;
+    @Min(value = 1, message = "La capacidad mínima es 1")
+    private Integer capacidadMaxima;
 
     @NotNull(message = "El estado ocupada es obligatorio")
     @Column(nullable = false)

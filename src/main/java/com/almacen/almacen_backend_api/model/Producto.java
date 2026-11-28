@@ -1,6 +1,7 @@
 package com.almacen.almacen_backend_api.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
@@ -30,14 +31,18 @@ public class Producto {
     @Min(value = 0, message = "El stock no puede ser negativo")
     private Integer stock;
 
+    private Boolean perecedero;
+
     @NotNull(message = "La fecha de alta es obligatoria")
     @Column(nullable = false)
     private LocalDate fechaAlta;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "ubicacion_id")
     private Ubicacion ubicacion;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "proveedor_id")
     private Proveedor proveedor;

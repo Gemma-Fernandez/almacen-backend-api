@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Data
 @Entity
@@ -26,6 +27,8 @@ public class PedidoProveedor {
     private Integer cantidadUnidades;
 
     private Float costeTotal;
+    @Size(max = 255, message = "Las observaciones no pueden superar 255 caracteres")
+    private String observaciones;
 
     private Boolean recibido;
 
@@ -33,10 +36,12 @@ public class PedidoProveedor {
     @Column(nullable = false)
     private LocalDate fechaEntregaPrevista;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "proveedor_id")
     private Proveedor proveedor;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "empleado_id")
     private Empleado empleado;

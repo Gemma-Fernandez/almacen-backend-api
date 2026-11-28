@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -62,6 +63,9 @@ public class ProveedorController {
         if (campos.containsKey("evaluacionCalidad")) existente.setEvaluacionCalidad(campos.get("evaluacionCalidad") != null ? ((Number) campos.get("evaluacionCalidad")).floatValue() : null);
         if (campos.containsKey("activo")) existente.setActivo((Boolean) campos.get("activo"));
 
+        if (campos.containsKey("fechaInicioContrato")) {
+            existente.setFechaInicioContrato(campos.get("fechaInicioContrato") != null ? LocalDate.parse(campos.get("fechaInicioContrato").toString()) : null);
+        }
         var errores = validator.validate(existente);
         if (!errores.isEmpty()) {
             throw new jakarta.validation.ConstraintViolationException(errores);
@@ -76,5 +80,9 @@ public class ProveedorController {
         }
         proveedorRepository.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/simular-error")
+    public ResponseEntity<Void> simularError() {
+        throw new RuntimeException("Error interno del servidor simulado para pruebas");
     }
 }

@@ -29,4 +29,7 @@ public class Empleado {
     private Float salarioBase;
 
     private LocalDate fechaContratacion;
+    @Min(value = 1, message = "Las horas semanales mínimas son 1")
+    @Max(value = 40, message = "Las horas semanales máximas son 40")
+    private Integer horasSemanales;
 }
