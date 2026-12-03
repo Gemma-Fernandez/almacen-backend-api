@@ -2,9 +2,3231 @@
   "info": {
     "_postman_id": "a1b2c3d4-e5f6-4789-9012-almacen2026api",
     "name": "Almacen API - Coleccion Completa CRUD + PATCH",
-    "description": "Colección parametrizada para Collection Runner sincronizada con Spring Boot y MariaDB.",
+    "description": "Coleccion parametrizada para Collection Runner.   ",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "item": [
+    {
+      "name": "1. Ubicaciones",
+      "item": [
+        {
+          "name": "GET Listar Ubicacions (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Ubicacion (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUbicacion\": \"{{ubicacionGenerada}}\",\n  \"pasillo\": 4,\n  \"altura\": 2.5,\n  \"capacidadMaxima\": 250,\n  \"ocupada\": false,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const num = Math.floor(10 + Math.random() * 89);",
+                  "pm.collectionVariables.set('ubicacionGenerada', `PAS-${num}-A`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(json).to.have.property('id'));",
+                  "pm.collectionVariables.set('ubicacionId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Ubicacion por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{ubicacionId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('El id coincide con el creado', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('ubicacionId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Actualizar Ubicacion (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{ubicacionId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUbicacion\": \"{{ubicacionGenerada}}\",\n  \"pasillo\": 5,\n  \"altura\": 3.0,\n  \"capacidadMaxima\": 300,\n  \"ocupada\": true,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Modificar Parcialmente Ubicacion (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{ubicacionId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacidadMaxima\": 400\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Ubicacions con 3 Filtros (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones?codigoUbicacion=PAS-07-D&pasillo=7&ocupada=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones"
+              ],
+              "query": [
+                {
+                  "key": "codigoUbicacion",
+                  "value": "PAS-07-D"
+                },
+                {
+                  "key": "pasillo",
+                  "value": "7"
+                },
+                {
+                  "key": "ocupada",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Ubicacions Filtro Invalido (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones?pasillo=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones"
+              ],
+              "query": [
+                {
+                  "key": "pasillo",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Ubicacion Datos Invalidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUbicacion\": \"CODIGO-MAL\",\n  \"pasillo\": 4,\n  \"altura\": 2.5,\n  \"capacidadMaxima\": -1,\n  \"ocupada\": false,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Ubicacion Datos Invalidos (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{ubicacionId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUbicacion\": \"CODIGO-MAL\",\n  \"pasillo\": 5,\n  \"altura\": 3.0,\n  \"capacidadMaxima\": -1,\n  \"ocupada\": true,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Ubicacion Datos Invalidos (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{ubicacionId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUbicacion\": \"CODIGO-MAL\",\n  \"capacidadMaxima\": -1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Ubicacion No Encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Ubicacion No Encontrado (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoUbicacion\": \"{{ubicacionGenerada}}\",\n  \"pasillo\": 5,\n  \"altura\": 3.0,\n  \"capacidadMaxima\": 300,\n  \"ocupada\": true,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Ubicacion No Encontrado (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacidadMaxima\": 400\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Ubicacion No Encontrado (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Simular Error Servidor Ubicacions (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/simular-error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "simular-error"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(500);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Proveedores",
+      "item": [
+        {
+          "name": "GET Listar Proveedors (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Proveedor (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cif\": \"{{cifGenerado}}\",\n  \"nombreEmpresa\": \"Deportes Iberica SA\",\n  \"telefono\": 912345678,\n  \"evaluacionCalidad\": 4.5,\n  \"activo\": true,\n  \"fechaInicioContrato\": \"2025-01-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const num = Math.floor(10000000 + Math.random() * 89999999);",
+                  "pm.collectionVariables.set('cifGenerado', `B${num}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(json).to.have.property('id'));",
+                  "pm.collectionVariables.set('proveedorId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Proveedor por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('El id coincide con el creado', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('proveedorId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Actualizar Proveedor (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cif\": \"{{cifGenerado}}\",\n  \"nombreEmpresa\": \"Deportes Iberica Renovada SL\",\n  \"telefono\": 918765432,\n  \"evaluacionCalidad\": 4.8,\n  \"activo\": true,\n  \"fechaInicioContrato\": \"2025-02-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Modificar Parcialmente Proveedor (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evaluacionCalidad\": 5.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Proveedors con 3 Filtros (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores?cif=B12345678&nombreEmpresa=Maniak&activo=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores"
+              ],
+              "query": [
+                {
+                  "key": "cif",
+                  "value": "B12345678"
+                },
+                {
+                  "key": "nombreEmpresa",
+                  "value": "Maniak"
+                },
+                {
+                  "key": "activo",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Proveedors Filtro Invalido (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores?activo=quizas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores"
+              ],
+              "query": [
+                {
+                  "key": "activo",
+                  "value": "quizas"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Proveedor Datos Invalidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cif\": \"\",\n  \"nombreEmpresa\": \"Deportes Iberica SA\",\n  \"telefono\": 912345678,\n  \"evaluacionCalidad\": 4.5,\n  \"activo\": true,\n  \"fechaInicioContrato\": \"2025-01-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Proveedor Datos Invalidos (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cif\": \"\",\n  \"nombreEmpresa\": \"Deportes Iberica Renovada SL\",\n  \"telefono\": 918765432,\n  \"evaluacionCalidad\": 4.8,\n  \"activo\": true,\n  \"fechaInicioContrato\": \"2025-02-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Proveedor Datos Invalidos (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cif\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Proveedor No Encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Proveedor No Encontrado (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cif\": \"{{cifGenerado}}\",\n  \"nombreEmpresa\": \"Deportes Iberica Renovada SL\",\n  \"telefono\": 918765432,\n  \"evaluacionCalidad\": 4.8,\n  \"activo\": true,\n  \"fechaInicioContrato\": \"2025-02-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Proveedor No Encontrado (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evaluacionCalidad\": 5.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Proveedor No Encontrado (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Simular Error Servidor Proveedors (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/simular-error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "simular-error"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(500);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Empleados",
+      "item": [
+        {
+          "name": "GET Listar Empleados (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Empleado (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"{{dniGenerado}}\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": false,\n  \"salarioBase\": 1450.5,\n  \"fechaContratacion\": \"2026-09-01\",\n  \"horasSemanales\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const num = Math.floor(10000000 + Math.random() * 89999999);",
+                  "pm.collectionVariables.set('dniGenerado', `${num}Z`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(json).to.have.property('id'));",
+                  "pm.collectionVariables.set('empleadoId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Empleado por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{empleadoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('El id coincide con el creado', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('empleadoId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Actualizar Empleado (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{empleadoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"{{dniGenerado}}\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": true,\n  \"salarioBase\": 1620.0,\n  \"fechaContratacion\": \"2026-09-01\",\n  \"horasSemanales\": 35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Modificar Parcialmente Empleado (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{empleadoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salarioBase\": 1700.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Empleados con 3 Filtros (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados?dni=12345678Z&turnoNoche=false&salarioMin=1500",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados"
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "12345678Z"
+                },
+                {
+                  "key": "turnoNoche",
+                  "value": "false"
+                },
+                {
+                  "key": "salarioMin",
+                  "value": "1500"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Empleados Filtro Invalido (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados?salarioMin=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados"
+              ],
+              "query": [
+                {
+                  "key": "salarioMin",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Empleado Datos Invalidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"123\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": false,\n  \"salarioBase\": -500.0,\n  \"fechaContratacion\": \"2026-09-01\",\n  \"horasSemanales\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Empleado Datos Invalidos (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{empleadoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"123\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": true,\n  \"salarioBase\": -500.0,\n  \"fechaContratacion\": \"2026-09-01\",\n  \"horasSemanales\": 35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Empleado Datos Invalidos (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{empleadoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"123\",\n  \"salarioBase\": -500.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Empleado No Encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Empleado No Encontrado (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"{{dniGenerado}}\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": true,\n  \"salarioBase\": 1620.0,\n  \"fechaContratacion\": \"2026-09-01\",\n  \"horasSemanales\": 35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Empleado No Encontrado (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salarioBase\": 1700.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Empleado No Encontrado (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Simular Error Servidor Empleados (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/simular-error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "simular-error"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(500);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Productos",
+      "item": [
+        {
+          "name": "GET Listar Productos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Producto (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoSKU\": \"{{skuGenerado}}\",\n  \"nombre\": \"Zapatillas Running Carbono\",\n  \"precio\": 129.95,\n  \"stock\": 45,\n  \"perecedero\": false,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const num = Math.floor(10000 + Math.random() * 89999);",
+                  "pm.collectionVariables.set('skuGenerado', `PROD-${num}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(json).to.have.property('id'));",
+                  "pm.collectionVariables.set('productoId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Producto por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{productoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('El id coincide con el creado', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('productoId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Actualizar Producto (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoSKU\": \"{{skuGenerado}}\",\n  \"nombre\": \"Zapatillas Running Pro V2\",\n  \"precio\": 139.95,\n  \"stock\": 30,\n  \"perecedero\": false,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Modificar Parcialmente Producto (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Productos con 3 Filtros (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?codigoSKU=PROD-12345&stockMin=100&precioMax=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "codigoSKU",
+                  "value": "PROD-12345"
+                },
+                {
+                  "key": "stockMin",
+                  "value": "100"
+                },
+                {
+                  "key": "precioMax",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Productos Filtro Invalido (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?stockMin=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "stockMin",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Producto Datos Invalidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoSKU\": \"SKU-MAL\",\n  \"nombre\": \"Zapatillas Running Carbono\",\n  \"precio\": 129.95,\n  \"stock\": 45,\n  \"perecedero\": false,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Producto Datos Invalidos (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoSKU\": \"SKU-MAL\",\n  \"nombre\": \"Zapatillas Running Pro V2\",\n  \"precio\": 139.95,\n  \"stock\": 30,\n  \"perecedero\": false,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Producto Datos Invalidos (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoSKU\": \"SKU-MAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Producto No Encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Producto No Encontrado (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoSKU\": \"{{skuGenerado}}\",\n  \"nombre\": \"Zapatillas Running Pro V2\",\n  \"precio\": 139.95,\n  \"stock\": 30,\n  \"perecedero\": false,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Producto No Encontrado (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Producto No Encontrado (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Simular Error Servidor Productos (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/simular-error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "simular-error"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(500);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Pedidos Proveedor",
+      "item": [
+        {
+          "name": "GET Listar Pedidos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Pedido (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroAlbaran\": \"{{albaranGenerado}}\",\n  \"cantidadUnidades\": 100,\n  \"costeTotal\": 4500.0,\n  \"recibido\": false,\n  \"fechaEntregaPrevista\": \"2026-12-15\",\n  \"observaciones\": \"Entregar por la puerta trasera\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const num = Math.floor(100 + Math.random() * 899);",
+                  "pm.collectionVariables.set('albaranGenerado', `ALB-2026-${num}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(json).to.have.property('id'));",
+                  "pm.collectionVariables.set('pedidoId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Pedido por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{pedidoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('El id coincide con el creado', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('pedidoId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Actualizar Pedido (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{pedidoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroAlbaran\": \"{{albaranGenerado}}\",\n  \"cantidadUnidades\": 120,\n  \"costeTotal\": 5400.0,\n  \"recibido\": true,\n  \"fechaEntregaPrevista\": \"2026-12-10\",\n  \"observaciones\": \"Entrega adelantada\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Modificar Parcialmente Pedido (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{pedidoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recibido\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La respuesta incluye el id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Pedidos con 3 Filtros (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor?numeroAlbaran=ALB-2026-001&recibido=false&proveedorId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor"
+              ],
+              "query": [
+                {
+                  "key": "numeroAlbaran",
+                  "value": "ALB-2026-001"
+                },
+                {
+                  "key": "recibido",
+                  "value": "false"
+                },
+                {
+                  "key": "proveedorId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Pedidos Filtro Invalido (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor?proveedorId=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor"
+              ],
+              "query": [
+                {
+                  "key": "proveedorId",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Pedido Datos Invalidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroAlbaran\": \"ALBARAN-MAL\",\n  \"cantidadUnidades\": 100,\n  \"costeTotal\": -100.0,\n  \"recibido\": false,\n  \"fechaEntregaPrevista\": \"2026-12-15\",\n  \"observaciones\": \"Entregar por la puerta trasera\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Pedido Datos Invalidos (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{pedidoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroAlbaran\": \"ALBARAN-MAL\",\n  \"cantidadUnidades\": 120,\n  \"costeTotal\": -100.0,\n  \"recibido\": true,\n  \"fechaEntregaPrevista\": \"2026-12-10\",\n  \"observaciones\": \"Entrega adelantada\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Pedido Datos Invalidos (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{pedidoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroAlbaran\": \"ALBARAN-MAL\",\n  \"costeTotal\": -100.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Pedido No Encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Pedido No Encontrado (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroAlbaran\": \"{{albaranGenerado}}\",\n  \"cantidadUnidades\": 120,\n  \"costeTotal\": 5400.0,\n  \"recibido\": true,\n  \"fechaEntregaPrevista\": \"2026-12-10\",\n  \"observaciones\": \"Entrega adelantada\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Pedido No Encontrado (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{idInexistente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recibido\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Pedido No Encontrado (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{idInexistente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{idInexistente}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Simular Error Servidor Pedidos (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/simular-error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "simular-error"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));",
+                  "pm.test('Cuerpo de error con mensaje', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('mensaje');",
+                  "  pm.expect(j.status).to.eql(500);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Limpieza DELETE (204)",
+      "item": [
+        {
+          "name": "DELETE Eliminar Producto (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos",
+                "{{productoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Eliminar Pedido (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pedidos-proveedor",
+                "{{pedidoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Eliminar Ubicacion (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "{{ubicacionId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Eliminar Proveedor (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Eliminar Empleado (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empleados",
+                "{{empleadoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "variable": [
     {
       "key": "baseUrl",
@@ -37,6 +3259,11 @@
       "type": "string"
     },
     {
+      "key": "idInexistente",
+      "value": "999",
+      "type": "string"
+    },
+    {
       "key": "skuGenerado",
       "value": "PROD-12345",
       "type": "string"
@@ -60,1115 +3287,6 @@
       "key": "dniGenerado",
       "value": "12345678Z",
       "type": "string"
-    }
-  ],
-  "item": [
-    {
-      "name": "1. Ubicaciones",
-      "item": [
-        {
-          "name": "GET Listar Ubicaciones + Filtros (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
-                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones?ocupada=false",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones"],
-              "query": [
-                { "key": "ocupada", "value": "false" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "POST Crear Ubicacion (201)",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  "const num = Math.floor(10 + Math.random() * 89);",
-                  "pm.collectionVariables.set('ubicacionGenerada', `PAS-${num}-A`);"
-                ],
-                "type": "text/javascript"
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
-                  "const json = pm.response.json();",
-                  "pm.collectionVariables.set('ubicacionId', json.id);"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"codigoUbicacion\": \"{{ubicacionGenerada}}\",\n  \"pasillo\": 4,\n  \"altura\": 2.5,\n  \"ocupada\": false,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones"]
-            }
-          }
-        },
-        {
-          "name": "PUT Actualizar Ubicacion (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"codigoUbicacion\": \"{{ubicacionGenerada}}\",\n  \"pasillo\": 5,\n  \"altura\": 3.0,\n  \"ocupada\": true,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones", "{{ubicacionId}}"]
-            }
-          }
-        },
-        {
-          "name": "PATCH Modificar Parcialmente Ubicacion (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ocupada\": false\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones", "{{ubicacionId}}"]
-            }
-          }
-        },
-        {
-          "name": "POST Ubicacion Datos Invalidos (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"codigoUbicacion\": \"CODIGO-MAL\",\n  \"pasillo\": 99,\n  \"altura\": 2.0,\n  \"ocupada\": false,\n  \"fechaUltimaRevision\": \"2026-11-25\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones"]
-            }
-          }
-        },
-        {
-          "name": "GET Ubicacion No Encontrada (404)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones/999999",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones", "999999"]
-            }
-          }
-        },
-        {
-          "name": "GET Simular Error Servidor Ubicaciones (500)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones/simular-error",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones", "simular-error"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "2. Proveedores",
-      "item": [
-        {
-          "name": "GET Listar Proveedores + Filtros (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
-                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/proveedores?activo=true",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores"],
-              "query": [
-                { "key": "activo", "value": "true" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "POST Crear Proveedor (201)",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  "const num = Math.floor(10000000 + Math.random() * 89999999);",
-                  "pm.collectionVariables.set('cifGenerado', `B${num}`);"
-                ],
-                "type": "text/javascript"
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
-                  "const json = pm.response.json();",
-                  "pm.collectionVariables.set('proveedorId', json.id);"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"cif\": \"{{cifGenerado}}\",\n  \"nombreEmpresa\": \"Deportes Iberica SA\",\n  \"telefono\": 912345678,\n  \"evaluacionCalidad\": 4.5,\n  \"activo\": true\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores"]
-            }
-          }
-        },
-        {
-          "name": "PUT Actualizar Proveedor (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"cif\": \"{{cifGenerado}}\",\n  \"nombreEmpresa\": \"Deportes Iberica Renovada SL\",\n  \"telefono\": 918765432,\n  \"evaluacionCalidad\": 4.8,\n  \"activo\": true\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "{{proveedorId}}"]
-            }
-          }
-        },
-        {
-          "name": "PATCH Modificar Parcialmente Proveedor (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"evaluacionCalidad\": 5.0\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "{{proveedorId}}"]
-            }
-          }
-        },
-        {
-          "name": "POST Proveedor Datos Invalidos (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"cif\": \"CIF-INVALIDO\",\n  \"nombreEmpresa\": \"\",\n  \"telefono\": 912345678,\n  \"evaluacionCalidad\": 8.5,\n  \"activo\": true\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores"]
-            }
-          }
-        },
-        {
-          "name": "GET Proveedor No Encontrado (404)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/999999",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "999999"]
-            }
-          }
-        },
-        {
-          "name": "GET Simular Error Servidor Proveedores (500)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/simular-error",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "simular-error"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "3. Empleados",
-      "item": [
-        {
-          "name": "GET Listar Empleados + Filtros (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
-                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/empleados?turnoNoche=false",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"],
-              "query": [
-                { "key": "turnoNoche", "value": "false" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "POST Crear Empleado (201)",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  "const num = Math.floor(10000000 + Math.random() * 89999999);",
-                  "pm.collectionVariables.set('dniGenerado', `${num}Z`);"
-                ],
-                "type": "text/javascript"
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
-                  "const json = pm.response.json();",
-                  "pm.collectionVariables.set('empleadoId', json.id);"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dni\": \"{{dniGenerado}}\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": false,\n  \"salarioBase\": 1450.50,\n  \"fechaContratacion\": \"2026-09-01\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/empleados",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"]
-            }
-          }
-        },
-        {
-          "name": "PUT Actualizar Empleado (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dni\": \"{{dniGenerado}}\",\n  \"nombreCompleto\": \"Laura Gomez Martinez\",\n  \"turnoNoche\": true,\n  \"salarioBase\": 1620.00,\n  \"fechaContratacion\": \"2026-09-01\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados", "{{empleadoId}}"]
-            }
-          }
-        },
-        {
-          "name": "PATCH Modificar Parcialmente Empleado (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"salarioBase\": 1700.00\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados", "{{empleadoId}}"]
-            }
-          }
-        },
-        {
-          "name": "POST Empleado Datos Invalidos (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dni\": \"123\",\n  \"nombreCompleto\": \"\",\n  \"turnoNoche\": false,\n  \"salarioBase\": 500.00,\n  \"fechaContratacion\": \"2026-09-01\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/empleados",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"]
-            }
-          }
-        },
-        {
-          "name": "GET Empleado No Encontrado (404)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/empleados/999999",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados", "999999"]
-            }
-          }
-        },
-        {
-          "name": "GET Simular Error Servidor Empleados (500)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/empleados/simular-error",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados", "simular-error"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "4. Productos",
-      "item": [
-        {
-          "name": "GET Listar Productos + Filtros (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
-                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
-            }
-          }
-        },
-        {
-          "name": "POST Crear Producto (201)",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  "const num = Math.floor(10000 + Math.random() * 89999);",
-                  "pm.collectionVariables.set('skuGenerado', `PROD-${num}`);"
-                ],
-                "type": "text/javascript"
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
-                  "const json = pm.response.json();",
-                  "pm.collectionVariables.set('productoId', json.id);"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"codigoSKU\": \"{{skuGenerado}}\",\n  \"nombre\": \"Zapatillas Running Carbono\",\n  \"precio\": 129.95,\n  \"stock\": 45,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
-            }
-          }
-        },
-        {
-          "name": "PUT Actualizar Producto (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"codigoSKU\": \"{{skuGenerado}}\",\n  \"nombre\": \"Zapatillas Running Pro V2\",\n  \"precio\": 139.95,\n  \"stock\": 30,\n  \"fechaAlta\": \"2026-11-25\",\n  \"ubicacionId\": {{ubicacionId}},\n  \"proveedorId\": {{proveedorId}}\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/productos/{{productoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "{{productoId}}"]
-            }
-          }
-        },
-        {
-          "name": "PATCH Modificar Parcialmente Producto (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"stock\": 25\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/productos/{{productoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "{{productoId}}"]
-            }
-          }
-        },
-        {
-          "name": "POST Producto Datos Invalidos (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"codigoSKU\": \"SKU-MAL\",\n  \"nombre\": \"\",\n  \"precio\": 0.00,\n  \"stock\": -5,\n  \"fechaAlta\": \"2026-11-25\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
-            }
-          }
-        },
-        {
-          "name": "GET Producto No Encontrado (404)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/productos/999999",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "999999"]
-            }
-          }
-        },
-        {
-          "name": "GET Simular Error Servidor Productos (500)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/productos/simular-error",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "simular-error"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "5. Pedidos Proveedor",
-      "item": [
-        {
-          "name": "GET Listar Pedidos + Filtros (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
-                  "pm.test('Respuesta es un array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor?recibido=false",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor"],
-              "query": [
-                { "key": "recibido", "value": "false" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "POST Crear Pedido (201)",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  "const num = Math.floor(100 + Math.random() * 899);",
-                  "pm.collectionVariables.set('albaranGenerado', `ALB-2026-${num}`);"
-                ],
-                "type": "text/javascript"
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
-                  "const json = pm.response.json();",
-                  "pm.collectionVariables.set('pedidoId', json.id);"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"numeroAlbaran\": \"{{albaranGenerado}}\",\n  \"cantidadUnidades\": 100,\n  \"costeTotal\": 4500.00,\n  \"recibido\": false,\n  \"fechaEntregaPrevista\": \"2026-12-15\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor"]
-            }
-          }
-        },
-        {
-          "name": "PUT Actualizar Pedido (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"numeroAlbaran\": \"{{albaranGenerado}}\",\n  \"cantidadUnidades\": 120,\n  \"costeTotal\": 5400.00,\n  \"recibido\": true,\n  \"fechaEntregaPrevista\": \"2026-12-10\",\n  \"proveedorId\": {{proveedorId}},\n  \"empleadoId\": {{empleadoId}}\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor", "{{pedidoId}}"]
-            }
-          }
-        },
-        {
-          "name": "PATCH Modificar Parcialmente Pedido (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"recibido\": false\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor", "{{pedidoId}}"]
-            }
-          }
-        },
-        {
-          "name": "POST Pedido Datos Invalidos (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"numeroAlbaran\": \"ALBARAN-MAL\",\n  \"cantidadUnidades\": 0,\n  \"costeTotal\": 100.0,\n  \"recibido\": false,\n  \"fechaEntregaPrevista\": \"2026-12-15\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor"]
-            }
-          }
-        },
-        {
-          "name": "GET Pedido No Encontrado (404)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor/999999",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor", "999999"]
-            }
-          }
-        },
-        {
-          "name": "GET Simular Error Servidor Pedidos (500)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 500 Internal Server Error', () => pm.response.to.have.status(500));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor/simular-error",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor", "simular-error"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "6. Limpieza DELETE (204)",
-      "item": [
-        {
-          "name": "DELETE Eliminar Producto (204)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/productos/{{productoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "{{productoId}}"]
-            }
-          }
-        },
-        {
-          "name": "DELETE Eliminar Pedido (204)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos-proveedor/{{pedidoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos-proveedor", "{{pedidoId}}"]
-            }
-          }
-        },
-        {
-          "name": "DELETE Eliminar Ubicacion (204)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/ubicaciones/{{ubicacionId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["ubicaciones", "{{ubicacionId}}"]
-            }
-          }
-        },
-        {
-          "name": "DELETE Eliminar Proveedor (204)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/{{proveedorId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "{{proveedorId}}"]
-            }
-          }
-        },
-        {
-          "name": "DELETE Eliminar Empleado (204)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/empleados/{{empleadoId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados", "{{empleadoId}}"]
-            }
-          }
-        }
-      ]
     }
   ]
 }
