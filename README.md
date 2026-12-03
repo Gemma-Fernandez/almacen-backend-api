@@ -20,6 +20,7 @@ El repositorio incluye:
 | Maven Wrapper | `./mvnw` |
 | WireMock | `wiremock-standalone.jar` |
 
+
 ## Estructura del proyecto
 
 ```
@@ -147,6 +148,16 @@ Todos los errores (400, 404 y 500) devuelven el mismo JSON:
 ```
 
 Cada recurso tiene además `GET /api/v1/{recurso}/simular-error`, un endpoint auxiliar que fuerza un error 500 para poder probar ese caso.
+
+
+## Cómo clonar el repositorio
+
+Hace falta tener **Git** instalado. Desde una terminal:
+
+```bash
+git clone https://github.com/Gemma-Fernandez/almacen-backend-api.git
+cd almacen-backend-api
+```
 
 ## Cómo poner en marcha la API real
 
