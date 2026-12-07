@@ -66,6 +66,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Object> manejarNoEncontrado(RecursoNoEncontradoException ex) {
         return construirRespuesta(HttpStatus.NOT_FOUND, ex.getMessage());
     }
+    @ExceptionHandler(UbicacionOcupadaException.class)
+    public ResponseEntity<Object> manejarUbicacionOcupada(UbicacionOcupadaException ex) {
+        return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage());
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> manejarErrorGeneral(Exception ex) {
