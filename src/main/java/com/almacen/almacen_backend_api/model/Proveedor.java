@@ -32,4 +32,15 @@ public class Proveedor {
 
     private Boolean activo;
     private LocalDate fechaInicioContrato;
+
+    @Size(max = 255, message = "La dirección no puede superar 255 caracteres")
+    private String direccion;
+
+    @DecimalMin(value = "-90.0", message = "La latitud mínima es -90")
+    @DecimalMax(value = "90.0", message = "La latitud máxima es 90")
+    private Double latitud;
+
+    @DecimalMin(value = "-180.0", message = "La longitud mínima es -180")
+    @DecimalMax(value = "180.0", message = "La longitud máxima es 180")
+    private Double longitud;
 }

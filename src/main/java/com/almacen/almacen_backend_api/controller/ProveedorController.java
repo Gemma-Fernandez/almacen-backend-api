@@ -66,6 +66,9 @@ public class ProveedorController {
         if (campos.containsKey("fechaInicioContrato")) {
             existente.setFechaInicioContrato(campos.get("fechaInicioContrato") != null ? LocalDate.parse(campos.get("fechaInicioContrato").toString()) : null);
         }
+        if (campos.containsKey("direccion")) existente.setDireccion((String) campos.get("direccion"));
+        if (campos.containsKey("latitud")) existente.setLatitud(campos.get("latitud") != null ? ((Number) campos.get("latitud")).doubleValue() : null);
+        if (campos.containsKey("longitud")) existente.setLongitud(campos.get("longitud") != null ? ((Number) campos.get("longitud")).doubleValue() : null);
         var errores = validator.validate(existente);
         if (!errores.isEmpty()) {
             throw new jakarta.validation.ConstraintViolationException(errores);
