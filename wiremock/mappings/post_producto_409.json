@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/productos",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.ubicacionId",
+          "equalTo": "2"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "timestamp": "2026-12-15",
+      "status": 409,
+      "error": "Conflict",
+      "mensaje": "La ubicación PAS-02-A ya está ocupada."
+    }
+  },
+  "priority": 2
+}
