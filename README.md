@@ -84,6 +84,11 @@ En el JSON las relaciones se expresan con el id: `ubicacionId`, `proveedorId` y 
 | `evaluacionCalidad` | float | No | Mínimo 0.0 |
 | `activo` | boolean | No | |
 | `fechaInicioContrato` | fecha | No | |
+| `activo` | boolean | No | |
+| `fechaInicioContrato` | fecha | No | |
+| `direccion` | String | No | Máximo 255 caracteres |
+| `latitud` | double | No | Entre -90 y 90 |
+| `longitud` | double | No | Entre -180 y 180 |
 
 ### Pedido a proveedor (`/api/v1/pedidos-proveedor`)
 
