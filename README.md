@@ -107,6 +107,19 @@ En el JSON las relaciones se expresan con el id: `ubicacionId`, `proveedorId` y 
 | `fechaContratacion` | fecha | No | |
 | `horasSemanales` | int | No | Entre 1 y 40 |
 
+### Ocupación de ubicaciones
+
+Cada ubicación solo puede contener **un producto**. La API mantiene el campo `ocupada` automáticamente:
+
+| Operación sobre un producto | Efecto en las ubicaciones |
+|---|---|
+| Crear con ubicación (`POST`) | La ubicación pasa a `ocupada: true` |
+| Cambiar de ubicación (`PUT` / `PATCH`) | La anterior se libera y la nueva se ocupa |
+| Quitar la ubicación (`ubicacionId: null`) | La anterior se libera |
+| Borrar (`DELETE`) | Su ubicación se libera |
+
+Si se intenta asignar una ubicación que ya está ocupada, la API responde **409 Conflict** y no guarda nada. Todas estas operaciones son transaccionales: o se guardan todos los cambios, o ninguno.
+
 ## Operaciones por entidad
 
 Ruta base: `http://localhost:8080/api/v1`
@@ -136,7 +149,7 @@ Ejemplo: `GET /api/v1/productos?codigoSKU=PROD-12345&stockMin=100&precioMax=100`
 
 ### Formato de los errores
 
-Todos los errores (400, 404 y 500) devuelven el mismo JSON:
+Todos los errores (400, 404, 409 y 500) devuelven el mismo JSON:
 
 ```json
 {
@@ -219,6 +232,7 @@ Debe devolver `200` con una lista de productos.
 El mock cubre, para las 5 entidades: listado, listado con filtros (3 campos) y con filtro inválido (400), consulta por id (200 y 404), POST (201 y 400), PUT (200, 400 y 404), PATCH (200, 400 y 404), DELETE (204 y 404) y el error 500.
 
 Los mocks no guardan estado: un `POST` siempre devuelve el id `1`, y los ids existentes son siempre el `1`; el `999` simula un recurso inexistente.
+Además, `POST /productos` con `"ubicacionId": 2` simula una ubicación ocupada y devuelve `409`.
 
 ## Cómo ejecutar las pruebas con Postman
 

@@ -47,7 +47,7 @@ public class Producto {
     @JoinColumn(name = "proveedor_id")
     private Proveedor proveedor;
 
-    // Métodos auxiliares para mantener compatibilidad con ubicacionId y proveedorId del JSON OpenAPI
+    // Métodos para mantener compatibilidad con ubicacionId y proveedorId del JSON OpenAPI
     @JsonProperty("ubicacionId")
     public Integer getUbicacionId() {
         return ubicacion != null ? ubicacion.getId() : null;
